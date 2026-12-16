@@ -1,0 +1,26 @@
+{
+  "name": "plotline-desktop",
+  "version": "1.0.0",
+  "description": "Real estate marketing CRM for desktop, with inquiry names and payments kept in encrypted vaults on separate USB drives.",
+  "main": "main.js",
+  "author": "Your name",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node scripts/selftest.js",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.plotline.desktop",
+    "productName": "Plotline",
+    "files": ["main.js", "preload.js", "lib/**", "renderer/**", "package.json"],
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg", "category": "public.app-category.business" },
+    "linux": { "target": "AppImage", "category": "Office" }
+  }
+}
